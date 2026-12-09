@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <AspireVersion>17.0.1</AspireVersion>
-    <NetRuntimeVersion>11.0.0</NetRuntimeVersion>
+    <NetRuntimeVersion>11.0.1</NetRuntimeVersion>
     <NetExtensionVersion>11.0.1</NetExtensionVersion>
     <JwtTokenHandlerVersion>8.25.0</JwtTokenHandlerVersion>
     <RoslynatorVersion>5.0.1</RoslynatorVersion>
