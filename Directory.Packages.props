@@ -1,13 +1,13 @@
 <Project>
   <PropertyGroup>
-    <AspireVersion>17.0.1</AspireVersion>
+    <AspireVersion>17.0.2</AspireVersion>
     <NetRuntimeVersion>11.0.1</NetRuntimeVersion>
     <NetExtensionVersion>11.1.0</NetExtensionVersion>
     <JwtTokenHandlerVersion>8.25.0</JwtTokenHandlerVersion>
-    <RoslynatorVersion>5.0.1</RoslynatorVersion>
+    <RoslynatorVersion>5.1.0</RoslynatorVersion>
     <PollyVersion>8.9.1</PollyVersion>
     <FusionCacheVersion>2.10.0</FusionCacheVersion>
-    <ScalarVersion>3.4.4</ScalarVersion>
+    <ScalarVersion>3.6.0</ScalarVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- System packages -->
@@ -30,6 +30,7 @@
     <PackageVersion Include="Microsoft.AspNetCore.HeaderPropagation" Version="$(NetRuntimeVersion)" />
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="$(NetRuntimeVersion)" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="$(NetRuntimeVersion)" />
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="$(NetRuntimeVersion)" />      
     <PackageVersion Include="Microsoft.Bcl.TimeProvider" Version="$(NetRuntimeVersion)" />
     <PackageVersion Include="Microsoft.OpenApi" Version="[3.11.0,4.0.0)" />
     <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="$(JwtTokenHandlerVersion)" />
@@ -97,16 +98,17 @@
     <PackageVersion Include="NodaTime" Version="3.3.7" />
     <PackageVersion Include="ServiceScan.SourceGenerator" Version="3.2.2" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="YamlDotNet" Version="18.1.2" />
     <!-- OpenTelemetry-->
-    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.21.0-beta.1" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.SqlClient" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Exporter.Prometheus.AspNetCore" Version="1.22.0-beta.1" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.SqlClient" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
     <!-- Analyzers -->
-    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.349" />
+    <PackageVersion Include="Meziantou.Analyzer" Version="3.0.359" />
     <PackageVersion Include="Roslynator.Analyzers" Version="$(RoslynatorVersion)" />
     <PackageVersion Include="Roslynator.Formatting.Analyzers" Version="$(RoslynatorVersion)" />
     <PackageVersion Include="Roslynator.CodeFixes" Version="$(RoslynatorVersion)" />
