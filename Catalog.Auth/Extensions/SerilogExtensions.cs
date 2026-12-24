@@ -102,20 +102,10 @@ internal sealed class UserInfoEnricher : ILogEventEnricher
 
     public void Enrich(LogEvent logEvent, ILogEventPropertyFactory propertyFactory)
     {
-        var userName = _httpContextAccessor.HttpContext?.User?.Identity?.Name ?? "";
-        var headers = _httpContextAccessor.HttpContext?.Request?.Headers;
-
-        string clientIp;
-        if (headers?.TryGetValue("X-Forwarded-For", out var forwarded) == true)
-        {
-            clientIp = forwarded.ToString().Split(',')[0].Trim();
-        }
-        else
-        {
-            clientIp = _httpContextAccessor.HttpContext?.Connection?.RemoteIpAddress?.ToString() ?? "";
-        }
-
-        var clientAgent = headers?.UserAgent.ToString() ?? "";
+        var httpContext = _httpContextAccessor.HttpContext;
+        var userName = httpContext?.User?.Identity?.Name ?? "";
+        var clientIp = httpContext?.Connection?.RemoteIpAddress?.ToString() ?? "";
+        var clientAgent = httpContext?.Request?.Headers.UserAgent.ToString() ?? "";
 
         var activity = _httpContextAccessor.HttpContext?.Features.Get<IHttpActivityFeature>()?.Activity;
         if (activity != null)
