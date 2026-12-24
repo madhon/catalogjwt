@@ -2,5 +2,5 @@
 
 internal static class RateLimiterPolicies
 {
-    public const string RlPolicy = "rlPolicy";
+    public const string RlPolicy = "auth-ip";
 }

@@ -22,8 +22,8 @@ public static class OpenApiExtensions
         //     return app;
         // }
 
-        app.MapOpenApi();
-        app.MapScalarApiReference(opts => opts.DefaultFonts = false);
+        app.MapOpenApi().AllowAnonymous();
+        app.MapScalarApiReference(opts => opts.DefaultFonts = false).AllowAnonymous();
         app.MapGet("/", () => Results.Redirect("~/scalar/v1")).ExcludeFromDescription();
 
         return app;

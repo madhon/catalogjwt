@@ -45,12 +45,17 @@ internal static class WebApplicationBuilderExtensions
 		{
 			options.SignIn.RequireConfirmedAccount = false;
 			options.User.RequireUniqueEmail = true;
+
+            options.Lockout.AllowedForNewUsers = true;
+            options.Lockout.MaxFailedAccessAttempts = 5;
+            options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+
 			options.Password.RequireDigit = true;
-			options.Password.RequiredLength = 6;
+			options.Password.RequiredLength = 12;
 			options.Password.RequireLowercase = true;
 			options.Password.RequireNonAlphanumeric = true;
 			options.Password.RequireUppercase = true;
-			options.Password.RequiredUniqueChars = 1;
+			options.Password.RequiredUniqueChars = 4;
 		});
 
         services.AddIdentityCore<ApplicationUser>()

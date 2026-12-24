@@ -19,11 +19,18 @@ internal static partial class SignUpEndpoint
         return app;
     }
 
-    private static async Task<Results<Ok<SignupResponse>, ProblemHttpResult>> HandleSignup(SignupRequest request,
+    private static async Task<Results<Ok<SignupResponse>, ValidationProblem, ProblemHttpResult>> HandleSignup(SignupRequest request,
+        IValidator<SignupRequest> signupValidator,
         IAuthenticationService authenticationService,
         ILogger<SignUpEndpointLoggerCategory> logger,
         CancellationToken ct)
     {
+        var validationResult = await signupValidator.ValidateAsync(request, ct);
+        if (!validationResult.IsValid)
+        {
+            return TypedResults.ValidationProblem(validationResult.ToDictionary());
+        }
+
         LogUserSignup(logger, request.Email);
 
         var result = await authenticationService.CreateUser(request.Email, request.Password, request.Fullname, ct);

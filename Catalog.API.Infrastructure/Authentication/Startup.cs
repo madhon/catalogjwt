@@ -2,6 +2,7 @@
 
 using Catalog.API.Infrastructure.Authentication.Settings;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
@@ -25,7 +26,14 @@ internal static class Startup
             return new EcdsaJwtKeyMaterial(opts.PublicKeyPem, isPrivate: false);
         });
 
-        services.AddAuthorization();
+
+        services.AddAuthorizationBuilder()
+            .SetFallbackPolicy(new AuthorizationPolicyBuilder()
+                .RequireAuthenticatedUser()
+                .Build())
+            .AddPolicy("CatalogRead", policy => policy.RequireRole("read", "write"))
+            .AddPolicy("CatalogWrite", policy => policy.RequireRole("write"));
+
         services.AddAuthentication(auth =>
             {
                 auth.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;

@@ -29,7 +29,7 @@ internal static class AddProductEndpoint
             .Produces<Ok>()
             .Produces<UnauthorizedHttpResult>()
             .ProducesProblem(400)
-            .RequireAuthorization();
+            .RequireAuthorization("CatalogWrite");
 
         return app;
     }

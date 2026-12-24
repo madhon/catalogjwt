@@ -15,7 +15,8 @@ internal static partial class LoginEndpoint
             .Produces<LoginResponse>(200, "application/json")
             .Produces<UnauthorizedHttpResult>()
             .Produces<ProblemHttpResult>()
-            .ProducesValidationProblem();
+            .ProducesValidationProblem()
+            .RequireRateLimiting(RateLimiterPolicies.RlPolicy);
 
         return app;
     }

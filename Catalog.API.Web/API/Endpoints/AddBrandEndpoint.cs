@@ -33,7 +33,7 @@ internal static class AddBrandEndpoint
             .Produces<Ok>()
             .Produces<UnauthorizedHttpResult>()
             .ProducesProblem(400)
-            .RequireAuthorization();
+            .RequireAuthorization("CatalogWrite");
 
         return app;
     }

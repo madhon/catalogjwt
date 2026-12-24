@@ -35,7 +35,7 @@ internal static class ProductsEndpoint
 			.Produces<PaginatedItemsViewModel<Product>>(StatusCodes.Status200OK, "application/json")
 			.Produces<UnauthorizedHttpResult>()
 			.ProducesProblem(StatusCodes.Status400BadRequest)
-			.RequireAuthorization();
+            .RequireAuthorization("CatalogRead");
 
 		return app;
 	}
