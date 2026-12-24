@@ -5,7 +5,6 @@ using System.Security.Cryptography;
 using NSec.Cryptography;
 
 internal sealed class Argon2PasswordHasher<TUser> : IPasswordHasher<TUser> where TUser : class
-
 {
   // PHC string format prefix so we can identify our own hashes
     private const string HashPrefix = "$argon2id$v=19$";
@@ -26,12 +25,24 @@ internal sealed class Argon2PasswordHasher<TUser> : IPasswordHasher<TUser> where
         var salt = RandomNumberGenerator.GetBytes(SaltSize);
         var argon2 = GetArgon2id(_options.Strength);
         var passwordBytes = Encoding.UTF8.GetBytes(password);
-        var hash = argon2.DeriveBytes(passwordBytes, salt, HashSize);
+        byte[]? hash = null;
 
-        // Encode as a simple portable format: "prefix|b64salt|b64hash"
-        // This replicates the self-describing hash string sodium-core produced.
-        var encoded = $"{HashPrefix}{_options.Strength}${Convert.ToBase64String(salt)}${Convert.ToBase64String(hash)}";
-        return encoded;
+        try
+        {
+            hash = argon2.DeriveBytes(passwordBytes, salt, HashSize);
+
+            // Encode as a simple portable format: "prefix|b64salt|b64hash"
+            // This replicates the self-describing hash string sodium-core produced.
+            return $"{HashPrefix}{_options.Strength}${Convert.ToBase64String(salt)}${Convert.ToBase64String(hash)}";
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(passwordBytes);
+            if (hash is not null)
+            {
+                CryptographicOperations.ZeroMemory(hash);
+            }
+        }
     }
 
     public PasswordVerificationResult VerifyHashedPassword(TUser user, string hashedPassword, string providedPassword)
@@ -46,20 +57,34 @@ internal sealed class Argon2PasswordHasher<TUser> : IPasswordHasher<TUser> where
 
         var argon2 = GetArgon2id(storedStrength);
         var passwordBytes = Encoding.UTF8.GetBytes(providedPassword);
-        var candidateHash = argon2.DeriveBytes(passwordBytes, salt, HashSize);
+        byte[]? candidateHash = null;
 
-        if (!CryptographicOperations.FixedTimeEquals(candidateHash, storedHash))
+        try
         {
-            return PasswordVerificationResult.Failed;
-        }
+            candidateHash = argon2.DeriveBytes(passwordBytes, salt, HashSize);
 
-        // Rehash needed if the stored strength differs from the current configured strength
-        if (storedStrength != _options.Strength)
+            if (!CryptographicOperations.FixedTimeEquals(candidateHash, storedHash))
+            {
+                return PasswordVerificationResult.Failed;
+            }
+
+            // Rehash needed if the stored strength differs from the current configured strength
+            if (storedStrength != _options.Strength)
+            {
+                return PasswordVerificationResult.SuccessRehashNeeded;
+            }
+
+            return PasswordVerificationResult.Success;
+        }
+        finally
         {
-            return PasswordVerificationResult.SuccessRehashNeeded;
+            CryptographicOperations.ZeroMemory(passwordBytes);
+            CryptographicOperations.ZeroMemory(storedHash);
+            if (candidateHash is not null)
+            {
+                CryptographicOperations.ZeroMemory(candidateHash);
+            }
         }
-
-        return PasswordVerificationResult.Success;
     }
 
     private static bool TryParseHash(

@@ -5,7 +5,8 @@ internal static class JwtAuthExtensions
     internal static IServiceCollection AddJwtAuth(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddOptions<JwtOptions>()
-            .BindConfiguration(JwtOptions.Jwt);
+            .BindConfiguration(JwtOptions.Jwt)
+            .ValidateOnStart();
 
         services.AddSingleton<IValidateOptions<JwtOptions>, ValidateJwtOptions>();
 
