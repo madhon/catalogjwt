@@ -99,7 +99,7 @@ internal static class ApiStartup
 
 	public static void UseMyApi(this WebApplication app)
 	{
-		app.UseForwardedHeaders();
+
 
 		app.UseRateLimiter();
 

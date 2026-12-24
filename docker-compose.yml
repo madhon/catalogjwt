@@ -24,7 +24,6 @@
     pull_policy: missing
     restart: unless-stopped
     ports:
-      - "9901:9901"
       - "10000:10000"
     volumes:
       - ./Envoy/envoy.yaml:/etc/envoy/envoy.yaml

@@ -2,6 +2,11 @@ using Catalog.API.Application.Features.Products;
 
 var builder = WebApplication.CreateSlimBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 64 * 1024; // 64 KB
+});
+
 builder.WebHost.UseKestrelHttpsConfiguration();
 
 builder.AddServiceDefaults();
@@ -17,6 +22,8 @@ builder.Services.AddMyApi()
     .AddApplicationServices();
 
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 app.UseDefaultOpenApi();
 

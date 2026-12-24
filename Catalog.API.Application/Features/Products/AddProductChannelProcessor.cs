@@ -37,6 +37,7 @@ public sealed partial class AddProductChannelProcessor : BackgroundService
 
     public override async Task StopAsync(CancellationToken cancellationToken)
     {
+        channel.Writer.TryComplete();
         await base.StopAsync(cancellationToken).ConfigureAwait(false);
         await DrainChannelAsync(cancellationToken).ConfigureAwait(false);
     }

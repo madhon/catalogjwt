@@ -9,13 +9,14 @@ internal static class AddProductEndpoint
     public static IEndpointRouteBuilder MapAddProductEndpoint(this IEndpointRouteBuilder app)
     {
         app.MapPost("addProduct",
-                async Task<Results<Ok, ProblemHttpResult, UnauthorizedHttpResult, ValidationProblem>>
+                async Task<Results<Accepted, ProblemHttpResult, UnauthorizedHttpResult, ValidationProblem>>
                     (
                         AddProductRequest request,
                         IValidator<AddProductRequest> validator,
                         ICatalogDbContext catalogContext,
                         Channel<Product> productChannel,
                         ProductMapper mapper,
+                        HttpContext httpContext,
                         CancellationToken ct
                     )
                     =>
@@ -47,16 +48,26 @@ internal static class AddProductEndpoint
                         item.PictureUri = null;
                     }
 
-                    await productChannel.Writer.WriteAsync(item, ct).ConfigureAwait(false);
+                    //await productChannel.Writer.WriteAsync(item, ct).ConfigureAwait(false);
 
-                    return TypedResults.Ok();
+                    if (!productChannel.Writer.TryWrite(item))
+                    {
+                        httpContext.Response.Headers.RetryAfter = "5";
+                        return TypedResults.Problem(
+                            detail: "Product ingestion queue is full. Please retry shortly.",
+                            statusCode: StatusCodes.Status503ServiceUnavailable,
+                            title: "Service temporarily busy");
+                    }
+
+                    return TypedResults.Accepted((string?)null);
                 })
             .WithName("products.add")
             .WithTags("products")
-            .Produces<Ok>()
+            .Produces(StatusCodes.Status202Accepted)
             .Produces<UnauthorizedHttpResult>()
             .ProducesValidationProblem()
-            .ProducesProblem(400)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status503ServiceUnavailable)
             .RequireAuthorization("CatalogWrite");
         return app;
     }

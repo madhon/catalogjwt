@@ -17,12 +17,12 @@ internal static class WebApplicationExtensions
         //app.AddDefaultSecurityHeaders();
 #pragma warning restore S125
 
+        app.UseRouting();
+
         app.UseMyRateLimiter();
 
         app.UseAuthentication();
         app.UseAuthorization();
-
-        app.UseRouting();
 
         if (app.Environment.IsDevelopment())
         {

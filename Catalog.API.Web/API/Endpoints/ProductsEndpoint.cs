@@ -12,7 +12,7 @@ internal static class ProductsEndpoint
 
 	public static IEndpointRouteBuilder MapProductsEndpoint(this IEndpointRouteBuilder app)
 	{
-		app.MapGet("products/{pageSize:int}/{pageIndex:int}", [Authorize(Roles = "read")]
+		app.MapGet("products/{pageSize:int}/{pageIndex:int}",
 				async Task<Results<Ok<PaginatedItemsViewModel<Product>>, ProblemHttpResult, UnauthorizedHttpResult>>
 					(
 						int pageSize,

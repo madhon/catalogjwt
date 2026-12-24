@@ -1,5 +1,10 @@
 var builder = WebApplication.CreateSlimBuilder(args);
 
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 64 * 1024; // 64 KB
+});
+
 builder.WebHost.UseKestrelHttpsConfiguration();
 
 builder.AddServiceDefaults();

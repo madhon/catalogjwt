@@ -37,7 +37,8 @@ internal static class WebApplicationBuilderExtensions
 		services.AddAuthDbContext();
 
 		services.AddDataProtection()
-			.PersistKeysToDbContext<AuthDbContext>();
+			.PersistKeysToDbContext<AuthDbContext>()
+            .SetApplicationName("Catalog.Auth") ;
 
 		services.AddScoped<IPasswordHasher<ApplicationUser>, Argon2PasswordHasher<ApplicationUser>>();
 
