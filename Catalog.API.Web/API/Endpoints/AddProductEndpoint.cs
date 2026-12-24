@@ -59,7 +59,9 @@ internal static class AddProductEndpoint
                             title: "Service temporarily busy");
                     }
 
+#pragma warning disable CA2234 // TypedResults.Accepted(Uri) does not accept null
                     return TypedResults.Accepted((string?)null);
+#pragma warning restore CA2234
                 })
             .WithName("products.add")
             .WithTags("products")
