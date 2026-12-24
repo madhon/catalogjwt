@@ -1,8 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
-
+    <Sdk Name="PublishWithSatoriGC" />
+    
 	<PropertyGroup>
 		<TargetFramework>net11.0</TargetFramework>
-		<LangVersion>13.0</LangVersion>
+		<LangVersion>15.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<UserSecretsId>d8f98384-962b-49cc-a52a-1a2119c662e4</UserSecretsId>

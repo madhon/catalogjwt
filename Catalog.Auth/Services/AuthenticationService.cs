@@ -169,7 +169,7 @@ internal sealed partial class AuthenticationService : IAuthenticationService
                         .ConfigureAwait(false);
 
                     await tx.CommitAsync(ct).ConfigureAwait(false);
- 
+
                     LogRefreshTokenReuseDetected(logger, revokedOwner, revokedCount);
                 }
                 else
@@ -236,7 +236,7 @@ internal sealed partial class AuthenticationService : IAuthenticationService
         var randomBytes = RandomNumberGenerator.GetBytes(64);
         return Convert.ToBase64String(randomBytes);
     }
-    
+
     [LoggerMessage(
         EventId = 1001,
         Level = LogLevel.Warning,
